@@ -1,0 +1,1226 @@
+/* ==========================================================================
+   THE BUILDER — Scrollytelling Tribute CSS (Transparent Cutouts & Parallax)
+   OIBSIP WebDev Level 2 Task 2
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Reset & Variables
+   -------------------------------------------------------------------------- */
+:root {
+    --bg-dark: #030509;
+    --bg-card: rgba(15, 23, 42, 0.75);
+    --bg-card-hover: rgba(30, 41, 59, 0.9);
+    
+    --primary-cyan: #00e5ff;
+    --primary-blue: #0070ba;
+    --primary-red: #e82127;
+    --primary-silver: #e2e8f0;
+    --accent-gold: #ffb703;
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    --font-heading: 'Outfit', 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-code: 'Fira Code', monospace;
+    
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    
+    --nav-height: 70px;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: auto; /* Handled smoothly by Lenis */
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #030509;
+}
+::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-cyan);
+}
+
+/* --------------------------------------------------------------------------
+   2. Navigation Bar
+   -------------------------------------------------------------------------- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    background: rgba(3, 5, 9, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 1000;
+    transition: transform 0.3s ease;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.brand-logo {
+    color: var(--primary-cyan);
+    font-size: 1.25rem;
+    filter: drop-shadow(0 0 8px var(--primary-cyan));
+}
+.brand-title {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #ffffff, var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+.nav-link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    transition: all 0.3s ease;
+}
+.nav-link:hover, .nav-link.active {
+    color: var(--primary-cyan);
+    background: rgba(0, 229, 255, 0.08);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.icon-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.icon-btn:hover {
+    background: rgba(0, 229, 255, 0.2);
+    border-color: var(--primary-cyan);
+    color: var(--primary-cyan);
+}
+
+.scroll-progress-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary-blue), var(--primary-cyan), var(--primary-red));
+    box-shadow: 0 0 10px var(--primary-cyan);
+    transition: width 0.1s ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   3. Scene Layout Standard & Fixed Background Layers
+   -------------------------------------------------------------------------- */
+.scene {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.pinned-scene {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: calc(var(--nav-height) + 1rem);
+}
+
+.scene-background {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+.cyan-grid {
+    background-image: 
+        linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.04) 1px, transparent 1px);
+}
+
+.glow-orb {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.25;
+    pointer-events: none;
+}
+.paypal-glow {
+    background: radial-gradient(circle, var(--primary-blue), transparent 70%);
+    top: 20%;
+    left: 30%;
+}
+.tesla-glow {
+    background: radial-gradient(circle, var(--primary-red), transparent 70%);
+    bottom: 10%;
+    right: 20%;
+}
+
+.scene-header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 1rem 2rem 0;
+    max-width: 800px;
+    margin: 0 auto;
+}
+.scene-tag {
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--primary-cyan);
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+.scene-title {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+}
+.scene-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   4. Cutout Image Standard & Drop-Shadow Shapes (NO RECTANGULAR BOX)
+   -------------------------------------------------------------------------- */
+.object-img {
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+    object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   5. Scene 0 — Hero Section
+   -------------------------------------------------------------------------- */
+.hero-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 1.5rem;
+    overflow: hidden;
+}
+
+#hero-starfield {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.founder-badge {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    padding: 0.6rem 1.4rem 0.6rem 0.6rem;
+    border-radius: 60px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.15);
+    margin-bottom: 2rem;
+}
+
+.founder-avatar-wrapper {
+    position: relative;
+    width: 55px;
+    height: 55px;
+}
+.founder-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    filter: drop-shadow(0 0 12px var(--primary-cyan));
+    position: relative;
+    z-index: 2;
+}
+.avatar-pulse {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 2px solid var(--primary-cyan);
+    opacity: 0.6;
+    animation: avatarPulse 2s infinite;
+}
+@keyframes avatarPulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(1.3); opacity: 0; }
+}
+
+.founder-info {
+    text-align: left;
+}
+.founder-name {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: #ffffff;
+    display: block;
+}
+.founder-title {
+    font-family: var(--font-code);
+    font-size: 0.65rem;
+    color: var(--primary-cyan);
+    letter-spacing: 1px;
+    display: block;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 1.5rem;
+    min-height: 2.2em;
+    background: linear-gradient(135deg, #ffffff 30%, var(--primary-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.cursor {
+    display: inline-block;
+    color: var(--primary-cyan);
+    animation: blink 0.8s infinite;
+    -webkit-text-fill-color: var(--primary-cyan);
+}
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 700px;
+    margin-bottom: 2.5rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-cyan), #0070ba);
+    color: #030509;
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(0, 229, 255, 0.7);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+}
+.btn-outline:hover {
+    border-color: var(--primary-cyan);
+    color: var(--primary-cyan);
+    background: rgba(0, 229, 255, 0.1);
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 2.5rem;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.8;
+}
+.scroll-text {
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+}
+.chevron-wrapper {
+    color: var(--primary-cyan);
+    font-size: 1.2rem;
+    animation: bounce 1.8s infinite;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+}
+
+/* --------------------------------------------------------------------------
+   6. Scene 1 — PayPal / X.com Section
+   -------------------------------------------------------------------------- */
+.paypal-section {
+    background: radial-gradient(circle at center, #07101f 0%, #030509 100%);
+}
+
+.payment-stage {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.payment-card {
+    position: relative;
+    width: 380px;
+    height: 230px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(0, 112, 186, 0.4));
+    border: 1px solid rgba(0, 229, 255, 0.4);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(0, 229, 255, 0.1);
+    backdrop-filter: blur(20px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: translateX(-100vw) rotateY(-15deg);
+    opacity: 0;
+    will-change: transform, opacity;
+}
+
+.card-chip {
+    width: 42px;
+    height: 30px;
+    background: linear-gradient(135deg, #ffd700, #b8860b);
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.card-brand {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: #ffffff;
+}
+.card-type {
+    font-family: var(--font-code);
+    font-size: 0.65rem;
+    color: var(--primary-cyan);
+    letter-spacing: 1px;
+}
+
+.card-number {
+    font-family: var(--font-code);
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+.card-holder span {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+}
+.card-holder strong {
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+.card-status {
+    font-family: var(--font-code);
+    font-size: 0.7rem;
+    color: #10b981;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+.status-dot {
+    width: 6px;
+    height: 6px;
+    background: #10b981;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.processing-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 5, 9, 0.85);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    z-index: 5;
+}
+.progress-bar-container {
+    width: 80%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+}
+.progress-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--primary-blue), var(--primary-cyan));
+    transform: scaleX(0);
+    transform-origin: left center;
+    border-radius: 10px;
+}
+.status-label {
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    color: var(--primary-cyan);
+}
+
+.success-checkmark-wrapper {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 5, 9, 0.95);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+.checkmark-svg {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 0.75rem;
+}
+.checkmark-circle {
+    stroke: #10b981;
+    stroke-width: 3;
+    stroke-dasharray: 166;
+    stroke-dashoffset: 0;
+}
+.checkmark-path {
+    stroke: #10b981;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+}
+.success-text {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #10b981;
+    letter-spacing: 1px;
+}
+
+/* PayPal Milestones Overlay */
+.milestones-container {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 2rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 0 1.5rem;
+}
+
+.milestone-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(12px);
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.3s ease;
+}
+.m-year {
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    color: var(--primary-cyan);
+    display: block;
+    margin-bottom: 0.25rem;
+}
+.milestone-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+.milestone-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   7. Scene 2 — Tesla Speedway with User Red Tesla Cutout
+   -------------------------------------------------------------------------- */
+.tesla-section {
+    background: #050811;
+}
+
+.tesla-stage {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* Fixed Background Road Track */
+.road-track {
+    position: absolute;
+    bottom: 14%;
+    width: 100%;
+    height: 180px;
+    background: #090e17;
+    border-top: 2px solid rgba(232, 33, 39, 0.4);
+    border-bottom: 2px solid rgba(0, 229, 255, 0.3);
+    overflow: hidden;
+    z-index: 2;
+}
+.road-horizon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--primary-red);
+    box-shadow: 0 0 15px var(--primary-red);
+}
+.road-lines {
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 60px,
+        rgba(0, 229, 255, 0.4) 60px,
+        rgba(0, 229, 255, 0.4) 140px
+    );
+    background-size: 200px 100%;
+    background-position-x: 0px;
+    will-change: background-position-x;
+}
+
+/* Speed Lines Overlay */
+.speed-lines {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 15px,
+        rgba(232, 33, 39, 0.15) 15px,
+        rgba(232, 33, 39, 0.15) 17px
+    );
+    opacity: 0;
+    transform: scaleX(0.5);
+    pointer-events: none;
+    will-change: opacity, transform;
+}
+
+/* Animated Object Wrapper (Red Tesla Cutout) */
+.tesla-car {
+    position: absolute;
+    bottom: 15%;
+    left: -25%;
+    width: 480px;
+    z-index: 15;
+    transform: translateX(0);
+    will-change: transform, filter, opacity;
+}
+
+/* Transparent Cutout CSS drop-shadow following physical red Tesla body shape (NO BOX) */
+.tesla-red-cutout-img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 35px rgba(232, 33, 39, 0.85)) drop-shadow(0 0 15px rgba(0, 229, 255, 0.5)) drop-shadow(0 15px 25px rgba(0, 0, 0, 0.9));
+}
+
+.tesla-headlight-beam {
+    position: absolute;
+    top: 50%;
+    right: -110px;
+    width: 140px;
+    height: 50px;
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.9), transparent);
+    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 80%);
+    pointer-events: none;
+    filter: blur(4px);
+}
+
+/* Tesla HUD Callout Cards */
+.tesla-milestones {
+    position: relative;
+    z-index: 25;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+.hud-card {
+    background: rgba(10, 15, 26, 0.85);
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1.25rem;
+    max-width: 260px;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+.hud-header {
+    font-family: var(--font-code);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--primary-cyan);
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.hud-card p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    line-height: 1.35;
+}
+
+/* --------------------------------------------------------------------------
+   8. Scene 3 — SpaceX Rocket Launch with Parallax Cutout Rocket
+   -------------------------------------------------------------------------- */
+.spacex-section {
+    background: radial-gradient(circle at bottom, #0e1a33 0%, #030509 85%);
+}
+
+.telemetry-gauge {
+    position: absolute;
+    top: calc(var(--nav-height) + 1.5rem);
+    right: 2rem;
+    z-index: 30;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid var(--glass-border);
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-code);
+    backdrop-filter: blur(10px);
+}
+.gauge-label {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+.gauge-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-cyan);
+    margin-bottom: 0.3rem;
+}
+.gauge-bar {
+    width: 120px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+.gauge-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary-cyan);
+    transition: width 0.1s linear;
+}
+
+.spacex-stage {
+    position: relative;
+    z-index: 10;
+    flex: 1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+#smoke-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    pointer-events: none;
+}
+
+/* Fixed Launch Tower Frame (Stays in background) */
+.launch-tower-fixed {
+    position: absolute;
+    bottom: 0;
+    width: 200px;
+    height: 220px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0.7;
+}
+.tower-gantry {
+    width: 70px;
+    height: 170px;
+    border-left: 3px stroke rgba(255, 255, 255, 0.3);
+    border-right: 3px stroke rgba(255, 255, 255, 0.3);
+    background-image: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(0, 229, 255, 0.15) 10px,
+        rgba(0, 229, 255, 0.15) 12px
+    );
+}
+.tower-base {
+    width: 160px;
+    height: 50px;
+    background: #1e293b;
+    border-top: 2px solid #475569;
+    border-radius: 4px 4px 0 0;
+}
+
+/* Animated Object Wrapper (SpaceX Rocket Cutout) */
+.rocket {
+    position: absolute;
+    bottom: 30px;
+    width: 200px;
+    z-index: 16;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    will-change: transform;
+}
+
+/* Transparent Cutout CSS drop-shadow following physical rocket contour (NO BOX) */
+.spacex-cutout-img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 45px rgba(255, 150, 50, 0.85)) drop-shadow(0 0 15px rgba(0, 229, 255, 0.6));
+}
+
+/* Engine Flame Layers on Launch */
+.flame-container {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 18;
+}
+.flame {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50% 50% 20% 20%;
+    opacity: 0;
+    transform-origin: top center;
+    will-change: transform, opacity;
+}
+.flame-core {
+    width: 45px;
+    height: 80px;
+    background: linear-gradient(to bottom, #ffffff 0%, #00e5ff 60%, transparent 100%);
+    box-shadow: 0 0 30px #00e5ff;
+    animation: flame-flicker 0.15s infinite alternate;
+}
+.flame-outer {
+    width: 85px;
+    height: 110px;
+    background: linear-gradient(to bottom, #ff9900 0%, #ff2a2a 70%, transparent 100%);
+    box-shadow: 0 0 45px #ff2a2a;
+    animation: flame-flicker 0.2s infinite alternate;
+}
+@keyframes flame-flicker {
+    0% { transform: scaleX(0.85) scaleY(0.95); }
+    100% { transform: scaleX(1.15) scaleY(1.1); }
+}
+
+/* Altitude Milestones */
+.spacex-milestones {
+    position: absolute;
+    left: 2rem;
+    top: calc(var(--nav-height) + 2rem);
+    bottom: 2rem;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    pointer-events: none;
+    max-width: 340px;
+}
+.space-card {
+    background: rgba(15, 23, 42, 0.85);
+    border-left: 3px solid var(--primary-cyan);
+    padding: 0.85rem 1.25rem;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: all 0.4s ease;
+}
+.space-card h4 {
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+.space-card p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   9. Scene 4 — Closing & Founder Spotlight Card
+   -------------------------------------------------------------------------- */
+.closing-section {
+    padding: calc(var(--nav-height) + 3rem) 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #020305;
+}
+
+#closing-constellations {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+}
+
+.closing-container {
+    position: relative;
+    z-index: 10;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Founder Spotlight Card */
+.founder-spotlight-card {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 2rem;
+    align-items: center;
+    margin-bottom: 4rem;
+    padding: 2.5rem;
+    background: rgba(15, 23, 42, 0.75);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--glass-shadow);
+}
+
+.spotlight-portrait-container {
+    position: relative;
+    width: 220px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spotlight-portrait-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 30px rgba(0, 229, 255, 0.75));
+}
+
+.quote-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.quote-icon {
+    font-size: 2.2rem;
+    color: var(--primary-cyan);
+    opacity: 0.6;
+    margin-bottom: 1rem;
+}
+.pull-quote {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 3vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffffff;
+    margin-bottom: 1rem;
+}
+.quote-author {
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    color: var(--primary-cyan);
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+.founder-stats {
+    display: flex;
+    gap: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--glass-border);
+}
+
+.stat-item strong {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary-cyan);
+    display: block;
+}
+.stat-item span {
+    font-family: var(--font-code);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.ecosystem-heading {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+.ecosystem-heading h3 {
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+.ecosystem-heading p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.ecosystem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 5rem;
+}
+.eco-card {
+    background: var(--bg-card);
+    border: 1px solid var(--glass-border);
+    padding: 1.75rem 1.25rem;
+    border-radius: var(--radius-md);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+.eco-card:hover {
+    background: var(--bg-card-hover);
+    border-color: var(--primary-cyan);
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 229, 255, 0.15);
+}
+.eco-icon {
+    font-size: 2rem;
+    color: var(--primary-cyan);
+    margin-bottom: 1rem;
+}
+.eco-card h4 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+.eco-card p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}
+
+/* Site Footer */
+.site-footer {
+    border-top: 1px solid var(--glass-border);
+    padding-top: 2rem;
+}
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+.footer-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 0.25rem;
+}
+.footer-left p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   10. Media Queries & Responsive Layout
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .milestones-container {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+    }
+    .spacex-milestones {
+        position: relative;
+        left: 0;
+        top: 0;
+        max-width: 100%;
+        padding: 0 1.5rem;
+    }
+    .hud-card {
+        max-width: 100%;
+    }
+    .founder-spotlight-card {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+    .founder-stats {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .payment-card {
+        width: 300px;
+        height: 190px;
+        padding: 1rem;
+    }
+    .card-number {
+        font-size: 1rem;
+    }
+    .tesla-car {
+        width: 320px;
+    }
+    .rocket {
+        width: 150px;
+    }
+    .telemetry-gauge {
+        right: 1rem;
+        padding: 0.5rem 0.85rem;
+    }
+}

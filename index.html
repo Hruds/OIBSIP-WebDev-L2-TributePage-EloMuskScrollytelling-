@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE BUILDER — Elon Musk Scrollytelling Tribute</title>
+    <meta name="description" content="A scroll-driven interactive journey through the vision, technology, and real-world milestones of Elon Musk.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;800&family=Outfit:wght@400;600;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- GSAP & Lenis Libraries via CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.2/dist/lenis.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- Ambient Audio -->
+    <audio id="launch-audio" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3" preload="auto"></audio>
+    
+    <!-- Header / Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-brand">
+            <span class="brand-logo"><i class="fa-solid fa-bolt"></i></span>
+            <span class="brand-title">THE BUILDER</span>
+        </div>
+        <div class="nav-links">
+            <a href="#hero-scene" class="nav-link active" data-scene="hero">Overview</a>
+            <a href="#paypal-scene" class="nav-link" data-scene="paypal">01. Origin & X.com</a>
+            <a href="#tesla-scene" class="nav-link" data-scene="tesla">02. Tesla Speedway</a>
+            <a href="#spacex-scene" class="nav-link" data-scene="spacex">03. SpaceX Orbit</a>
+            <a href="#closing-scene" class="nav-link" data-scene="closing">04. Beyond</a>
+        </div>
+        <div class="nav-actions">
+            <button id="sound-toggle" class="icon-btn" title="Toggle Sound Effects">
+                <i class="fa-solid fa-volume-xmark"></i>
+            </button>
+        </div>
+        <div class="scroll-progress-bar" id="scroll-progress"></div>
+    </nav>
+
+    <!-- MAIN SCROLLEYTELLING CONTAINER -->
+    <main id="scrolly-container">
+
+        <!-- SCENE 0: HERO SECTION -->
+        <section id="hero-scene" class="scene hero-section">
+            <canvas id="hero-starfield"></canvas>
+            <div class="hero-content">
+                <!-- Founder Transparent Cutout Badge -->
+                <div class="founder-badge">
+                    <div class="founder-avatar-wrapper">
+                        <img src="assets/elon_user_cutout.png" id="hero-elon-img" alt="Elon Musk Cutout" class="founder-avatar object-img">
+                        <div class="avatar-pulse"></div>
+                    </div>
+                    <div class="founder-info">
+                        <span class="founder-name">ELON MUSK</span>
+                        <span class="founder-title">ENGINEER & ARCHITECT OF THE FUTURE</span>
+                    </div>
+                </div>
+
+                <h1 class="hero-title">
+                    <span id="typed-text"></span><span class="cursor">|</span>
+                </h1>
+                <p class="hero-subtitle">
+                    A Scroll-Driven Tribute to Elon Musk’s Real-World Ventures — From Financial Technology to Autonomous EVs and Multi-Planetary Rockets.
+                </p>
+                <div class="hero-cta">
+                    <a href="#paypal-scene" class="btn btn-primary scroll-to-btn">
+                        <span>EXPLORE THE JOURNEY</span>
+                        <i class="fa-solid fa-arrow-down"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <span class="scroll-text">SCROLL TO DISCOVER</span>
+                <div class="chevron-wrapper">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 1: PAYPAL / X.COM (FINTECH ORIGIN STORY) -->
+        <section id="paypal-scene" class="scene pinned-scene paypal-section">
+            <!-- Fixed Background Layer -->
+            <div class="scene-background paypal-bg">
+                <div class="grid-overlay"></div>
+                <div class="glow-orb paypal-glow"></div>
+            </div>
+
+            <div class="scene-header">
+                <div class="scene-tag">CHAPTER 01 // 1999 — 2002</div>
+                <h2 class="scene-title">REVOLUTIONIZING DIGITAL MONEY</h2>
+                <p class="scene-desc">Pioneering online payments with Zip2, X.com, and PayPal before changing physical reality.</p>
+            </div>
+
+            <!-- Foreground Animated Payment Card Component -->
+            <div class="payment-stage">
+                <div class="payment-card">
+                    <div class="card-chip"></div>
+                    <div class="card-header">
+                        <span class="card-brand"><i class="fa-solid fa-wallet"></i> X.COM</span>
+                        <span class="card-type">GLOBAL PAYMENTS</span>
+                    </div>
+                    <div class="card-number">•••• •••• •••• 1999</div>
+                    <div class="card-footer">
+                        <div class="card-holder">
+                            <span>FOUNDER</span>
+                            <strong>ELON MUSK</strong>
+                        </div>
+                        <div class="card-status">
+                            <span class="status-dot"></span> SECURE
+                        </div>
+                    </div>
+                    <!-- Processing Overlay -->
+                    <div class="processing-overlay">
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill"></div>
+                        </div>
+                        <div class="status-label">INITIALIZING DIGITAL TRANSIT...</div>
+                    </div>
+                    <!-- Success Checkmark SVG -->
+                    <div class="success-checkmark-wrapper">
+                        <svg class="checkmark-svg" viewBox="0 0 52 52">
+                            <circle class="checkmark-circle" cx="26" cy="26" r="23" fill="none"/>
+                            <path class="checkmark-path" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                        </svg>
+                        <div class="success-text">TRANSACTION CONFIRMED — $1.5B</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Milestone Overlays -->
+            <div class="milestones-container paypal-milestones">
+                <div class="milestone-card m-paypal-1" data-step="1">
+                    <span class="m-year">1995 — 1999</span>
+                    <h3>Zip2 Corporation</h3>
+                    <p>Co-founded city guide software for newspapers. Acquired by Compaq for $307M.</p>
+                </div>
+                <div class="milestone-card m-paypal-2" data-step="2">
+                    <span class="m-year">1999 — 2000</span>
+                    <h3>X.com to PayPal</h3>
+                    <p>Founded X.com, one of the world's first online banks. Merged to become PayPal.</p>
+                </div>
+                <div class="milestone-card m-paypal-3" data-step="3">
+                    <span class="m-year">2002</span>
+                    <h3>The $1.5B Exit</h3>
+                    <p>eBay acquired PayPal for $1.5B, providing the capital for SpaceX and Tesla.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 2: TESLA (PARALLAX CAR CHASE WITH RED TESLA CUTOUT) -->
+        <section id="tesla-scene" class="scene pinned-scene tesla-section">
+            <!-- Fixed Background Layer (Sky/Grid/Glow stays put) -->
+            <div class="scene-background tesla-bg">
+                <div class="grid-overlay cyan-grid"></div>
+                <div class="glow-orb tesla-glow"></div>
+            </div>
+
+            <div class="scene-header">
+                <div class="scene-tag">CHAPTER 02 // 2004 — PRESENT</div>
+                <h2 class="scene-title">ACCELERATING SUSTAINABLE ENERGY</h2>
+                <p class="scene-desc">Transforming the global automotive industry with autonomous performance EVs.</p>
+            </div>
+
+            <!-- Parallax Stage: Fixed Road Track in Background, Moving Cutout Red Vehicle in Foreground -->
+            <div class="tesla-stage">
+                <!-- Speed Lines Overlay -->
+                <div class="speed-lines"></div>
+
+                <!-- Fixed Road Track Layer -->
+                <div class="road-track">
+                    <div class="road-horizon"></div>
+                    <div class="road-lines"></div>
+                </div>
+
+                <!-- Animated Object Layer: Transparent PNG Red Tesla Cutout (Facing Right ->) -->
+                <div class="tesla-car real-vehicle-wrapper">
+                    <img src="assets/tesla_red_cutout.png" id="tesla-car-img" alt="Red Tesla Model S Transparent PNG" class="object-img tesla-red-cutout-img">
+                    <div class="tesla-headlight-beam"></div>
+                </div>
+            </div>
+
+            <!-- Staggered Tesla Milestones HUD Callouts -->
+            <div class="milestones-container tesla-milestones">
+                <div class="hud-card t-m1">
+                    <div class="hud-header"><i class="fa-solid fa-car-side"></i> 2008 — ROADSTER</div>
+                    <p>Proved electric vehicles could beat gasoline sports cars in speed and range.</p>
+                </div>
+                <div class="hud-card t-m2">
+                    <div class="hud-header"><i class="fa-solid fa-charging-station"></i> 2012 — MODEL S & SUPERCHARGER</div>
+                    <p>Reinvented the sedan with over-the-air updates and global charging infrastructure.</p>
+                </div>
+                <div class="hud-card t-m3">
+                    <div class="hud-header"><i class="fa-solid fa-industry"></i> 2017 — MODEL 3 MASS PRODUCTION</div>
+                    <p>Brought EVs to the mass market, building Gigafactories across 3 continents.</p>
+                </div>
+                <div class="hud-card t-m4">
+                    <div class="hud-header"><i class="fa-solid fa-brain"></i> 2020 — AUTOPILOT & FSD</div>
+                    <p>AI neural networks trained on billions of real-world driving miles.</p>
+                </div>
+                <div class="hud-card t-m5">
+                    <div class="hud-header"><i class="fa-solid fa-shield-halved"></i> 2023 — CYBERTRUCK</div>
+                    <p>Stainless-steel exoskeleton futuristic utility vehicle breaking traditional design norms.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 3: SPACEX (PARALLAX ROCKET LAUNCH WITH PURE TRANSPARENT ROCKET PNG) -->
+        <section id="spacex-scene" class="scene pinned-scene spacex-section">
+            <!-- Fixed Background Layer (Space Atmosphere & Sunset Sky stays fixed) -->
+            <div class="scene-background spacex-bg">
+                <div class="starfield-overlay"></div>
+                <div class="launch-atmosphere"></div>
+            </div>
+
+            <div class="scene-header">
+                <div class="scene-tag">CHAPTER 03 // 2002 — BEYOND</div>
+                <h2 class="scene-title">MAKING LIFE MULTI-PLANETARY</h2>
+                <p class="scene-desc">Building reusable orbital rockets to lower space access costs and reach Mars.</p>
+            </div>
+
+            <!-- Altitude Gauge & Telemetry overlay -->
+            <div class="telemetry-gauge">
+                <div class="gauge-label">ALTITUDE T+</div>
+                <div class="gauge-value" id="altitude-val">00.0 KM</div>
+                <div class="gauge-bar"><div class="gauge-fill" id="altitude-fill"></div></div>
+            </div>
+
+            <!-- Parallax Launch Stage: Fixed Tower in Background, Moving Cutout Rocket in Foreground -->
+            <div class="spacex-stage">
+                <!-- Smoke Particles Canvas overlay -->
+                <canvas id="smoke-canvas"></canvas>
+
+                <!-- Fixed Launch Tower Frame -->
+                <div class="launch-tower-fixed">
+                    <div class="tower-gantry"></div>
+                    <div class="tower-base"></div>
+                </div>
+
+                <!-- Animated Object Layer: Transparent PNG Starship Rocket Cutout -->
+                <div class="rocket real-rocket-wrapper">
+                    <!-- Engine Flame Ignition Glow & Layers -->
+                    <div class="flame-container">
+                        <div class="flame flame-core"></div>
+                        <div class="flame flame-outer"></div>
+                    </div>
+                    <!-- Pure Transparent PNG Cutout Rocket (No background baked in) -->
+                    <img src="assets/spacex_cutout.png" id="spacex-rocket-img" alt="SpaceX Starship Transparent PNG" class="object-img spacex-cutout-img">
+                </div>
+            </div>
+
+            <!-- Altitude Milestone Callouts -->
+            <div class="milestones-container spacex-milestones">
+                <div class="space-card s-m1">
+                    <span class="m-year">2008 — FALCON 1</span>
+                    <h4>First Privately Funded Liquid Rocket to Reach Orbit</h4>
+                    <p>Saved SpaceX from bankruptcy on its 4th attempt.</p>
+                </div>
+                <div class="space-card s-m2">
+                    <span class="m-year">2015 — FIRST REUSABLE LANDING</span>
+                    <h4>Falcon 9 Booster Vertical Touchdown</h4>
+                    <p>Historic orbital booster return at Cape Canaveral LZ-1.</p>
+                </div>
+                <div class="space-card s-m3">
+                    <span class="m-year">2020 — CREW DRAGON DEMO-2</span>
+                    <h4>Restored American Human Spaceflight Capability</h4>
+                    <p>First commercial spacecraft carrying NASA astronauts to ISS.</p>
+                </div>
+                <div class="space-card s-m4">
+                    <span class="m-year">STARSHIP PROGRAM</span>
+                    <h4>Fully Reusable Super Heavy Launch System</h4>
+                    <p>Engineered for payload capacity to Moon, Mars, and deep space.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SCENE 4: CLOSING / FOUNDER SPOTLIGHT & QUOTE -->
+        <section id="closing-scene" class="scene closing-section">
+            <div class="scene-background closing-bg">
+                <canvas id="closing-constellations"></canvas>
+            </div>
+
+            <div class="closing-container">
+                
+                <!-- Founder Spotlight & Quote -->
+                <div class="quote-wrapper founder-spotlight-card">
+                    <div class="spotlight-portrait-container">
+                        <img src="assets/elon_user_cutout.png" id="spotlight-elon-img" alt="Elon Musk Transparent PNG" class="object-img spotlight-portrait-img">
+                    </div>
+                    <div class="quote-content">
+                        <i class="fa-solid fa-quote-left quote-icon"></i>
+                        <blockquote class="pull-quote">
+                            "When something is important enough, you do it even if the odds are not in your favor."
+                        </blockquote>
+                        <cite class="quote-author">— ELON MUSK</cite>
+                        <div class="founder-stats">
+                            <div class="stat-item">
+                                <strong>$1.5B</strong>
+                                <span>PAYPAL EXIT</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>300+</strong>
+                                <span>ORBITAL RECOVERIES</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>6000+</strong>
+                                <span>STARLINK SATELLITES</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ecosystem Grid -->
+                <div class="ecosystem-heading">
+                    <h3>THE CONTINUING ECOSYSTEM</h3>
+                    <p>Expanding human consciousness and technological capability across all frontiers.</p>
+                </div>
+
+                <div class="ecosystem-grid">
+                    <div class="eco-card">
+                        <div class="eco-icon"><i class="fa-solid fa-network-wired"></i></div>
+                        <h4>STARLINK</h4>
+                        <p>Constellation of thousands of low-Earth orbit satellites delivering high-speed internet globally.</p>
+                    </div>
+                    <div class="eco-card">
+                        <div class="eco-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h4>NEURALINK</h4>
+                        <p>High-bandwidth brain-computer interfaces to restore autonomy and enhance human potential.</p>
+                    </div>
+                    <div class="eco-card">
+                        <div class="eco-icon"><i class="fa-solid fa-robot"></i></div>
+                        <h4>xAI & OPTIMUS</h4>
+                        <p>Developing artificial general intelligence to understand the true nature of the universe.</p>
+                    </div>
+                    <div class="eco-card">
+                        <div class="eco-icon"><i class="fa-solid fa-road"></i></div>
+                        <h4>THE BORING COMPANY</h4>
+                        <p>Underground 3D transport networks to solve urban traffic congestion.</p>
+                    </div>
+                </div>
+
+                <!-- Footer Summary & Links -->
+                <footer class="site-footer">
+                    <div class="footer-content">
+                        <div class="footer-left">
+                            <span class="footer-title">THE BUILDER TRIBUTE</span>
+                            <p>Created for Oasis InfoByte Summer Internship Program (OIBSIP WebDev Level 2 Task 2).</p>
+                        </div>
+                        <div class="footer-right">
+                            <button id="back-to-top" class="btn btn-outline">
+                                <i class="fa-solid fa-arrow-up"></i> RETURN TO TOP
+                            </button>
+                        </div>
+                    </div>
+                </footer>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- App JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
